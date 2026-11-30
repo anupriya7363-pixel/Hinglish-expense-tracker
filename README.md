@@ -48,7 +48,7 @@ Personal expense and budget files (`data/user_expenses.csv`, `data/budgets.json`
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/<your-username>/Hinglish-expense-tracker.git
+git clone https://github.com/<anupriya7363-pixel>/Hinglish-expense-tracker.git
 cd Hinglish-expense-tracker
 ```
 
