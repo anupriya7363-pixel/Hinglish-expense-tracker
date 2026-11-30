@@ -6,7 +6,7 @@ from tracker import (
     CATEGORIES, add_expense, load_expenses, save_expenses,
     load_budgets, save_budgets, daily_budget_for, monthly_budget_for,
     spent_on_day, spent_in_month, budget_status,
-    budgets_to_df, df_to_budgets, missing_budget_days,
+    budgets_to_df, df_to_budgets, missing_budget_days, category_totals,
 )
 
 st.set_page_config(page_title="Hinglish Expense Tracker", page_icon="💰")
@@ -34,8 +34,8 @@ budgets = load_budgets()
 today = date.today().isoformat()
 this_month = date.today().strftime("%Y-%m")
 
-tab_add, tab_edit, tab_budget = st.tabs(
-    ["Add Expense", "Edit Expenses", "Budgets & Comparison"]
+tab_add, tab_edit, tab_budget, tab_insights = st.tabs(
+    ["Add Expense", "Edit Expenses", "Budgets & Comparison", "Insights"]
 )
 
 # ---------- Tab 1: Add expense ----------
@@ -228,3 +228,32 @@ with tab_budget:
         monthly["Remaining"] = monthly["Budget"] - monthly["Spent"]
         st.dataframe(monthly.sort_values("Month", ascending=False),
                      use_container_width=True, hide_index=True)
+
+# ---------- Tab 4: Insights ----------
+with tab_insights:
+    st.subheader("Category-wise Spending")
+
+    df = load_expenses()
+    insight_month = st.date_input("Select a month", value=date.today(), key="insight_month")
+    insight_month_key = insight_month.strftime("%Y-%m")
+
+    totals = category_totals(df, insight_month_key)
+
+    if totals.empty:
+        st.info(f"No expenses recorded for {insight_month_key}.")
+    else:
+        total_spent = totals["amount"].sum()
+        top = totals.iloc[0]
+        st.metric("Total spent", f"₹{total_spent:.0f}")
+        st.write(
+            f"Highest spending: **{top['category']}** "
+            f"(₹{top['amount']:.0f}, {top['amount'] / total_spent:.0%} of total)"
+        )
+
+        chart_data = totals.set_index("category")["amount"]
+        st.bar_chart(chart_data)
+
+        st.dataframe(
+            totals.rename(columns={"category": "Category", "amount": "Spent (₹)"}),
+            use_container_width=True, hide_index=True,
+        )        

@@ -119,3 +119,11 @@ def missing_budget_days(df: pd.DataFrame, budgets: dict) -> list[str]:
             days.append(d.isoformat())
         d += timedelta(days=1)
     return days
+
+def category_totals(df: pd.DataFrame, month: str) -> pd.DataFrame:
+    """Selected month (YYYY-MM) ki category-wise total."""
+    if df.empty:
+        return pd.DataFrame(columns=["category", "amount"])
+    month_df = df[df["date"].dt.strftime("%Y-%m") == month]
+    totals = month_df.groupby("category", as_index=False)["amount"].sum()
+    return totals.sort_values("amount", ascending=False)
