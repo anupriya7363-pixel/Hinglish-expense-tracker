@@ -1,2 +1,4 @@
 .venv/
 __pycache__/
+data/user_expenses.csv
+data/budgets.json
