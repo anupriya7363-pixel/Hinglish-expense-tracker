@@ -63,3 +63,22 @@ for name, vec in vectorizers.items():
     pipe = make_pipeline(vec, LogisticRegression(max_iter=1000, class_weight="balanced"))
     scores = cross_val_score(pipe, df["clean"], df["category"], cv=cv)
     print(f"{name}: CV mean {scores.mean():.3f} | folds {scores.round(3)}")
+
+import joblib
+import os
+os.makedirs("model", exist_ok=True)
+joblib.dump(model, "model/expense_model.pkl")
+
+# model = Pipeline ya TF-IDF + LogisticRegression, jo train_model.py mein bana hai
+joblib.dump(model, "model/expense_model.pkl")
+print("Model saved!")
+
+from sklearn.pipeline import Pipeline
+
+model = Pipeline([
+    ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5))),
+    ("clf", LogisticRegression(class_weight="balanced", max_iter=1000)),
+])
+model.fit(X_train, y_train)
+
+
