@@ -245,15 +245,16 @@ with tab_insights:
         total_spent = totals["amount"].sum()
         top = totals.iloc[0]
         st.metric("Total spent", f"₹{total_spent:.0f}")
-        st.write(
-            f"Highest spending: **{top['category']}** "
-            f"(₹{top['amount']:.0f}, {top['amount'] / total_spent:.0%} of total)"
-        )
+        if total_spent > 0:
+            st.write(
+                f"Highest spending: **{top['category']}** "
+                f"(₹{top['amount']:.0f}, {top['amount'] / total_spent:.0%} of total)"
+            )
 
         chart_data = totals.set_index("category")["amount"]
         st.bar_chart(chart_data)
 
         st.dataframe(
             totals.rename(columns={"category": "Category", "amount": "Spent (₹)"}),
-            use_container_width=True, hide_index=True,
-        )        
+            hide_index=True,
+        )                 
