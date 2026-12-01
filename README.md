@@ -95,12 +95,10 @@ Then open http://localhost:8501 in your browser. Voice input works best in Chrom
 
 ## Screenshots
 
-<!-- Add screenshots here -->
-| Add Expense | Budgets | Insights |
+| Add expense | Budgets | Insights |
 |---|---|---|
-![Add expense](docs/add-expense.jpg)
-![Budgets](docs/budgets.jpg)
-![Insights](docs/insights.jpg)
+| ![Add expense](docs/add-expense.jpg) | ![Budgets](docs/budgets.jpg) | ![Insights](docs/insights.jpg) |<!-- Add screenshots here -->
+
 
 ## Future Improvements
 
