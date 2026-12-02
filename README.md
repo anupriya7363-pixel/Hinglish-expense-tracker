@@ -1,3 +1,13 @@
+---
+title: Hinglish Expense Tracker
+emoji: 💸
+colorFrom: green
+colorTo: blue
+sdk: streamlit
+sdk_version: 1.67.0
+app_file: app.py
+pinned: false
+---
 # Hinglish Expense Tracker
 
 A small expense tracker that understands Hinglish descriptions. Type or speak what you bought (for example, "Swiggy se biryani mangwayi 350 ki"), and the app predicts the category, saves the expense, and warns you when you are close to or over your daily or monthly budget.
@@ -30,15 +40,15 @@ The final model uses character n-grams, which handle spelling variations common 
 
 ```
 hinglish-expense-tracker/
-├── app.py              # Streamlit app (UI)
-├── predict.py          # predict_category() and text preprocessing
-├── tracker.py          # Expense and budget logic
-├── train_model.py      # Training, evaluation, and model export
-├── data/
-│   └── expenses.csv    # Labeled Hinglish training data
-├── model/
-│   └── expense_model.pkl
-└── requirements.txt
+â”œâ”€â”€ app.py              # Streamlit app (UI)
+â”œâ”€â”€ predict.py          # predict_category() and text preprocessing
+â”œâ”€â”€ tracker.py          # Expense and budget logic
+â”œâ”€â”€ train_model.py      # Training, evaluation, and model export
+â”œâ”€â”€ data/
+â”‚   â””â”€â”€ expenses.csv    # Labeled Hinglish training data
+â”œâ”€â”€ model/
+â”‚   â””â”€â”€ expense_model.pkl
+â””â”€â”€ requirements.txt
 ```
 
 Personal expense and budget files (`data/user_expenses.csv`, `data/budgets.json`) are created at runtime and are excluded from version control.
@@ -110,3 +120,4 @@ Then open http://localhost:8501 in your browser. Voice input works best in Chrom
 ## License
 
 MIT
+

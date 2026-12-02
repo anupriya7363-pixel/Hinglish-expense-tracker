@@ -1,7 +1,7 @@
 import re
 import joblib
 
-MODEL_PATH = "model/expense_model.pkl"
+MODEL_PATH = "model/expense_model.joblib"
 model = joblib.load(MODEL_PATH)
 
 def preprocess(text):
